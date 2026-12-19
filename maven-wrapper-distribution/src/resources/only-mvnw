@@ -105,13 +105,19 @@ trim() {
   printf "%s" "${1}" | tr -d '[:space:]'
 }
 
+unescape_properties_separators() {
+  # Java properties escape key/value separators with a backslash.  Keep other
+  # backslashes untouched because this parser is also used for local paths.
+  printf "%s" "${1}" | sed 's/\\\([:=]\)/\1/g'
+}
+
 scriptDir="$(dirname "$0")"
 scriptName="$(basename "$0")"
 
 # parse distributionUrl and optional distributionSha256Sum, requires .mvn/wrapper/maven-wrapper.properties
 while IFS="=" read -r key value; do
   case "${key-}" in
-  distributionUrl) distributionUrl=$(trim "${value-}") ;;
+  distributionUrl) distributionUrl=$(unescape_properties_separators "$(trim "${value-}")") ;;
   distributionSha256Sum) distributionSha256Sum=$(trim "${value-}") ;;
   esac
 done <"$scriptDir/.mvn/wrapper/maven-wrapper.properties"
