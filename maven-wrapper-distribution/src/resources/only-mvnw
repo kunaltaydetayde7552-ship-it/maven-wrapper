@@ -105,13 +105,19 @@ trim() {
   printf "%s" "${1}" | tr -d '[:space:]'
 }
 
+unescape_property() {
+  # Java properties escape the colon in URL values as \:. Decode only that
+  # separator so ordinary shell and checksum values keep their existing meaning.
+  printf "%s" "${1}" | sed 's/\\\\:/:/g'
+}
+
 scriptDir="$(dirname "$0")"
 scriptName="$(basename "$0")"
 
 # parse distributionUrl and optional distributionSha256Sum, requires .mvn/wrapper/maven-wrapper.properties
 while IFS="=" read -r key value; do
   case "${key-}" in
-  distributionUrl) distributionUrl=$(trim "${value-}") ;;
+  distributionUrl) distributionUrl=$(unescape_property "$(trim "${value-}")") ;;
   distributionSha256Sum) distributionSha256Sum=$(trim "${value-}") ;;
   esac
 done <"$scriptDir/.mvn/wrapper/maven-wrapper.properties"

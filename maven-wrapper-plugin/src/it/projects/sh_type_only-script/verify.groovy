@@ -38,3 +38,4 @@ new File(basedir,'.mvn/wrapper/maven-wrapper.properties').withInputStream {
 assert props.wrapperVersion.equals(wrapperCurrentVersion)
 assert props.distributionType.equals("only-script")
 assert !props.containsKey('wrapperUrl')
+assert props.distributionUrl.equals("${mrmRepositoryUrl}/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.zip")
