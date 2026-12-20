@@ -108,7 +108,7 @@ trim() {
 unescape_property() {
   # Java properties escape the colon in URL values as \:. Decode only that
   # separator so ordinary shell and checksum values keep their existing meaning.
-  printf "%s" "${1}" | sed 's/\\\\:/:/g'
+  printf "%s" "${1}" | sed 's/\\:/:/g'
 }
 
 scriptDir="$(dirname "$0")"
